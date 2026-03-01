@@ -1,57 +1,52 @@
+import time
+
 from selene.support.conditions import have
 from selene import browser
 from pathlib import Path
 
+from pages.registration_page import RegistrationPage
 
-def test_guru_hw_5(driver):
 
-    browser.open('https://demoqa.com/automation-practice-form')
+def test_guru_hw_5():
+    registration_page = RegistrationPage()
 
-    browser.element('#firstName').type('Nastya')
+    registration_page.open()
 
-    browser.element('#lastName').type('Timofeeva')
+    registration_page.fill_first_name('Nastya')
 
-    browser.element('#userEmail').type('test@test.ru')
+    registration_page.fill_last_name('Timofeeva')
 
-    browser.element('[for="gender-radio-2"]').click()
+    registration_page.fill_email('test@test.ru')
 
-    browser.element('#userNumber').type('7999852456')
+    registration_page.click_femail_gender()
 
-    browser.element('#dateOfBirthInput').click()
-    browser.element('.react-datepicker__month-select').click()
-    browser.element('//option[@value="2"]').click()
-    browser.element('//option[@value="2007"]').click()
-    browser.element('[aria-label="Choose Thursday, March 8th, 2007"]').click()
+    registration_page.fill_number('7999852456')
 
-    browser.element('#subjectsInput').type('Maths').press_enter()
+    registration_page.fill_date_of_birth('2007', '03', '08')
 
-    browser.element('[for="hobbies-checkbox-2"]').click()
+    registration_page.fill_subject('Maths')
 
-    browser.element('#uploadPicture').send_keys(str(Path(__file__).parent.parent) + "\\test_file.pdf")
+    registration_page.click_reading_hobbie()
 
-    browser.element('#currentAddress').type('Moscow')
+    registration_page.upload_picture('test_file.pdf')
 
-    browser.element('#state').click()
-    browser.element('#react-select-3-option-2').click()
+    registration_page.fill_address('Moscow')
 
-    browser.element('#city').click()
-    browser.element('#react-select-4-option-0').click()
+    registration_page.fill_state('NCR')
 
-    browser.element('#submit').click()
+    registration_page.fill_city('Delhi')
 
-    browser.element('.modal-body table tbody').all('tr').should(
-        have.exact_texts(
-            'Student Name Nastya Timofeeva',
-            'Student Email test@test.ru',
-            'Gender Female',
-            'Mobile 7999852456',
-            'Date of Birth 08 March,2007',
-            'Subjects Maths',
-            'Hobbies Reading',
-            'Picture test_file.pdf',
-            'Address Moscow',
-            'State and City Haryana Karnal'
+    registration_page.click_submit()
+
+    registration_page.should_registered_user_with(
+            'Nastya Timofeeva',
+            'test@test.ru',
+            'Female',
+            '7999852456',
+            '08 March,2007',
+            'Maths',
+            'Reading',
+            'test_file.pdf',
+            'Moscow',
+            'NCR Delhi'
         )
-    )
-
-    browser.element('#closeLargeModal').click()

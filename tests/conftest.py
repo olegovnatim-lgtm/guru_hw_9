@@ -1,8 +1,11 @@
 import pytest
-from selenium.webdriver.chrome.options import Options
-from selene import browser
+from selene.support.shared import browser
 
-@pytest.fixture
-def driver():
-    options = Options()
-    options.add_argument('--window-size=1920,1080')
+
+@pytest.fixture(scope="function", autouse=True)
+def open_browser():
+    browser.config.base_url = 'https://demoqa.com'
+
+    yield
+
+    browser.quit()
